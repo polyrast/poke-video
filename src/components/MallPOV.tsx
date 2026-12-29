@@ -325,6 +325,11 @@ export const POV_AtriumBeam: React.FC = () => {
                 <stop offset="0%" stopColor="#0B1417" />
                 <stop offset="100%" stopColor="#111E22" />
               </linearGradient>
+              <radialGradient id="pa-shadow" cx="0.5" cy="0.5" r="0.5">
+                <stop offset="0%" stopColor="#000" stopOpacity={0.42} />
+                <stop offset="70%" stopColor="#000" stopOpacity={0.14} />
+                <stop offset="100%" stopColor="#000" stopOpacity={0} />
+              </radialGradient>
               <radialGradient id="pa-skylight" cx="0.5" cy="0.5" r="0.5">
                 <stop offset="0%" stopColor="#9FD0DA" stopOpacity={0.16} />
                 <stop offset="100%" stopColor="#9FD0DA" stopOpacity={0} />
@@ -379,7 +384,7 @@ export const POV_AtriumBeam: React.FC = () => {
               <path d="M744 1920 L786 646 L800 660 L762 1920 Z" fill="#A8C6CA" opacity={0.06} />
               <path d="M1020 1920 L914 646 L926 660 L1046 1920 Z" fill="#A8C6CA" opacity={0.05} />
               {/* crisp handrails */}
-              <path d="M116 1920 L466 640" stroke="#C9E0E2" strokeWidth={5} opacity={0.22} />
+              <path d="M116 1920 L466 640" stroke="#C9E0E2" strokeWidth={5} opacity={0.32} />
               <path d="M334 1920 L600 640" stroke="#C9E0E2" strokeWidth={4} opacity={0.16} />
               <path d="M762 1920 L798 660" stroke="#C9E0E2" strokeWidth={4} opacity={0.15} />
               <path d="M1020 1920 L920 660" stroke="#C9E0E2" strokeWidth={3} opacity={0.1} />
@@ -450,35 +455,44 @@ export const POV_AtriumBeam: React.FC = () => {
             <g>
               <rect x={548} y={716} width={306} height={252} rx={14} fill="#0E1A1E" opacity={0.75} />
               <rect x={548} y={716} width={306} height={252} rx={14} fill="none" stroke="#2C4247" strokeWidth={2} opacity={0.6} />
-              <ellipse cx={706} cy={905} rx={230} ry={78} fill="#000" opacity={0.3} />
+              <text x={701} y={950} textAnchor="middle" fontFamily="Inter, sans-serif" fontSize={10} letterSpacing={3.5} fill="#9BB8B5" opacity={0.45}>SECURITY</text>
+              <ellipse cx={706} cy={905} rx={250} ry={86} fill="url(#pa-shadow)" />
               {/* office chair tucked behind the desk */}
               <rect x={674} y={890} width={104} height={60} rx={18} fill="#101A1D" />
               <rect x={690} y={900} width={72} height={16} rx={8} fill="#22343A" />
               <rect x={652} y={918} width={148} height={10} rx={5} fill="#0B1316" />
-              {/* desk body + kick panel so it reads as furniture, not a box */}
-              <rect x={586} y={858} width={230} height={64} rx={6} fill="#1B282C" />
-              <rect x={586} y={858} width={230} height={6} fill="#3A4E52" />
-              <rect x={598} y={874} width={64} height={32} rx={3} fill="#14202400" />
-              <rect x={586} y={914} width={12} height={18} fill="#111B1F" />
-              <rect x={804} y={914} width={12} height={18} fill="#111B1F" />
-              <rect x={576} y={742} width={250} height={150} rx={10} fill="url(#pa-desk)" />
-              <rect x={576} y={742} width={250} height={18} rx={5} fill="#8EA3A4" opacity={0.28} />
-              <rect x={588} y={752} width={226} height={4} rx={2} fill="#C9DEDC" opacity={0.18} />
-              {/* desk top items seen from above */}
-              <rect x={600} y={776} width={86} height={54} rx={4} fill="#0B1418" stroke="#2C4247" strokeWidth={2} />
-              <rect x={608} y={784} width={70} height={38} rx={2} fill="#123034" opacity={0.9} />
-              <rect x={700} y={786} width={62} height={44} rx={3} fill="#0A1317" stroke="#2A3E44" strokeWidth={2} />
-              <rect x={708} y={792} width={46} height={32} rx={2} fill="#0F2A2E" opacity={0.75} />
-              <rect x={780} y={786} width={30} height={26} rx={3} fill="#0B1418" />
-              <rect x={602} y={846} width={110} height={9} rx={4} fill="#22343A" />
-              <rect x={606} y={850} width={78} height={3} rx={1.5} fill="#9BB6B8" opacity={0.25} />
-              <text x={600} y={768} fontFamily="Inter, sans-serif" fontSize={9} letterSpacing={3} fill="#A7C4C1" opacity={0.5}>SECURITY</text>
+              {/* low front face + legs */}
+              <rect x={590} y={866} width={224} height={22} rx={5} fill="#1B282C" />
+              <rect x={590} y={866} width={224} height={3} fill="#3A4E52" opacity={0.8} />
+              <rect x={602} y={888} width={10} height={12} fill="#111B1F" />
+              <rect x={792} y={888} width={10} height={12} fill="#111B1F" />
+
+              {/* desk top, reached by the beam */}
+              <rect x={576} y={742} width={250} height={128} rx={10} fill="url(#pa-desk)" />
+              <rect x={576} y={742} width={250} height={3} fill="#C9DEDC" opacity={0.3} />
+              <rect x={584} y={752} width={234} height={2} fill="#0A1215" opacity={0.5} />
+
+              {/* monitor, keyboard, phone and papers, thin slabs from above */}
+              <rect x={600} y={770} width={96} height={9} rx={3} fill="#22343A" />
+              <rect x={602} y={772} width={92} height={5} rx={2} fill="#3F7F7C" opacity={0.75} />
+              <rect x={708} y={770} width={58} height={7} rx={2} fill="#1C2B2F" />
+              <rect x={708} y={783} width={58} height={2} fill="#0A1215" />
+              <rect x={782} y={770} width={26} height={16} rx={3} fill="#0E1A1E" />
+              <rect x={784} y={772} width={22} height={6} rx={2} fill="#2F5C5C" opacity={0.55} />
+              <rect x={602} y={812} width={78} height={14} rx={2} fill="#101B1F" />
+              {[0, 1, 2, 3, 4].map((k) => (
+                <rect key={k} x={606 + k * 14} y={815} width={10} height={8} rx={1} fill="#2A3C41" />
+              ))}
+              <circle cx={742} cy={820} r={9} fill="#2A3B40" />
+              <circle cx={742} cy={820} r={4} fill="#7C9494" opacity={0.4} />
+              <rect x={602} y={838} width={40} height={18} rx={2} fill="#93A9A6" opacity={0.16} transform="rotate(9 602 838)" />
+
               {/* loose papers */}
               <rect x={608} y={884} width={46} height={30} rx={2} fill="#93A9A6" opacity={0.14} transform="rotate(12 608 884)" />
               <rect x={744} y={896} width={38} height={26} rx={2} fill="#93A9A6" opacity={0.1} transform="rotate(-16 744 896)" />
 
               {/* the backup camera, with its LED */}
-              <g transform="translate(800,760)">
+              <g transform="translate(792,752)">
                 <rect x={-20} y={-24} width={40} height={34} rx={6} fill="#31464C" />
                 <rect x={-15} y={-20} width={30} height={9} rx={3} fill="#7D979A" opacity={0.45} />
                 <circle cx={0} cy={-7} r={8} fill="#081012" stroke="#61797E" strokeWidth={2} />
@@ -531,7 +545,7 @@ export const POV_AtriumBeam: React.FC = () => {
 
           {/* first-person forearms + flashlight */}
           <svg viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}>
-            <g transform={`translate(${540 + sweep * 1.2}, 1900) scale(1.25)`}>
+            <g transform={`translate(${540 + sweep * 1.2}, 1960) scale(1.3)`}>
               <ellipse cx={0} cy={120} rx={280} ry={70} fill="#000" opacity={0.55} />
               <path d="M-34 60 C-210 96 -280 260 -232 380 L-34 340 Z" fill="#22302F" />
               <path d="M34 60 C210 96 280 260 232 380 L34 340 Z" fill="#1B2827" />
