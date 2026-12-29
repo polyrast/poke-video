@@ -370,31 +370,65 @@ export const POV_AtriumBeam: React.FC = () => {
 
             {/* dead escalators, wide, running away from camera */}
             <g>
-              <path d="M150 1920 L520 620 L660 620 L320 1920 Z" fill="url(#pa-esc2)" opacity={0.95} />
-              <path d="M760 1920 L780 660 L910 660 L1010 1920 Z" fill="url(#pa-esc)" opacity={0.8} />
-              {/* step treads on the left escalator */}
-              {Array.from({ length: 22 }, (_, i) => {
-                const p = i / 21;
-                const y = 1880 - Math.pow(p, 0.9) * 1240;
-                const spread = 1 - p * 0.55;
-                const x = 520 - (1880 - y) * 0.205;
-                const w = 190 * spread + 20;
-                return <rect key={i} x={x} y={y} width={w} height={4 + (1 - p) * 3} rx={1} fill="#7F9A9D" opacity={0.07 + (1 - p) * 0.07} transform={`rotate(-6 ${x} ${y})`} />;
+              {/* wells */}
+              <path d="M120 1920 L468 640 L604 640 L336 1920 Z" fill="url(#pa-esc2)" opacity={0.92} />
+              <path d="M760 1920 L800 660 L920 660 L1020 1920 Z" fill="url(#pa-esc)" opacity={0.7} />
+              {/* glass balustrades */}
+              <path d="M92 1920 L446 626 L470 640 L120 1920 Z" fill="#A8C6CA" opacity={0.08} />
+              <path d="M330 1920 L592 626 L612 640 L350 1920 Z" fill="#A8C6CA" opacity={0.07} />
+              <path d="M744 1920 L786 646 L800 660 L762 1920 Z" fill="#A8C6CA" opacity={0.06} />
+              <path d="M1020 1920 L914 646 L926 660 L1046 1920 Z" fill="#A8C6CA" opacity={0.05} />
+              {/* crisp handrails */}
+              <path d="M116 1920 L466 640" stroke="#C9E0E2" strokeWidth={5} opacity={0.22} />
+              <path d="M334 1920 L600 640" stroke="#C9E0E2" strokeWidth={4} opacity={0.16} />
+              <path d="M762 1920 L798 660" stroke="#C9E0E2" strokeWidth={4} opacity={0.15} />
+              <path d="M1020 1920 L920 660" stroke="#C9E0E2" strokeWidth={3} opacity={0.1} />
+              {/* fine step texture on the left well, denser as it recedes */}
+              {Array.from({ length: 30 }, (_, i) => {
+                const p = i / 29;
+                const y = 1900 - Math.pow(p, 1.35) * 1230;
+                const k = (1920 - y) / 1280;
+                const xL = 120 + (468 - 120) * k;
+                const xR = 336 + (604 - 336) * k;
+                return <rect key={`l${i}`} x={xL + 8} y={y} width={xR - xL - 16} height={3} rx={1} fill="#93AFB2" opacity={0.1} />;
               })}
-              {/* right escalator treads */}
-              {Array.from({ length: 18 }, (_, i) => {
-                const p = i / 17;
-                const y = 1860 - Math.pow(p, 0.9) * 1160;
-                const x = 780 + p * 30;
-                return <rect key={i} x={x} y={y} width={130 - p * 60} height={4} rx={1} fill="#6E888C" opacity={0.07} />;
+              {Array.from({ length: 20 }, (_, i) => {
+                const p = i / 19;
+                const y = 1890 - Math.pow(p, 1.3) * 1180;
+                const k = (1920 - y) / 1260;
+                const xL = 762 + (800 - 762) * k;
+                const xR = 1020 + (920 - 1020) * k;
+                return <rect key={`r${i}`} x={xL + 8} y={y} width={xR - xL - 16} height={3} rx={1} fill="#93AFB2" opacity={0.07} />;
               })}
-              {/* balustrades + handrails */}
-              <path d="M120 1920 L500 620 L540 620 L170 1920 Z" fill="#A8C6CA" opacity={0.06} />
-              <path d="M700 1920 L740 640 L776 640 L760 1920 Z" fill="#A8C6CA" opacity={0.05} />
-              <path d="M460 620 L520 620 L320 1920 L150 1920 Z" fill="#A8C6CA" opacity={0.09} />
-              <path d="M660 620 L716 640 L780 1920 L700 1920 Z" fill="#A8C6CA" opacity={0.07} />
-              <path d="M504 630 L516 630 L146 1920 L120 1920 Z" fill="#C3DCDE" opacity={0.22} />
-              <path d="M784 650 L796 650 L1010 1920 L986 1920 Z" fill="#C3DCDE" opacity={0.14} />
+            </g>
+
+            {/* atrium furniture */}
+            <g opacity={0.9}>
+              {/* round planter + bench, left */}
+              <ellipse cx={238} cy={1218} rx={92} ry={40} fill="#000" opacity={0.4} />
+              <ellipse cx={238} cy={1208} rx={84} ry={34} fill="#27383D" />
+              <ellipse cx={238} cy={1202} rx={64} ry={24} fill="#1A282C" />
+              <path d="M198 1194 q-14 -40 10 -52 q14 22 30 6 q16 26 2 44 Z" fill="#2C4A3C" opacity={0.65} />
+              <path d="M214 1200 C218 1150 258 1146 262 1200" stroke="#3E5F50" strokeWidth={5} fill="none" opacity={0.55} />
+
+              {/* information kiosk, right */}
+              <ellipse cx={930} cy={1320} rx={70} ry={26} fill="#000" opacity={0.4} />
+              <rect x={896} y={1258} width={68} height={56} rx={6} fill="#22343A" />
+              <rect x={902} y={1264} width={56} height={18} rx={3} fill="#0C1619" />
+              <rect x={902} y={1264} width={56} height={18} rx={3} fill="url(#pa-skylight)" opacity={0.6} />
+              <rect x={912} y={1314} width={8} height={10} fill="#152226" />
+              <rect x={940} y={1314} width={8} height={10} fill="#152226" />
+
+              {/* twin benches, centre-left */}
+              {[0, 1].map((i) => (
+                <g key={i} transform={`translate(${330 + i * 240}, ${1390 + i * 34})`}>
+                  <ellipse cx={44} cy={22} rx={54} ry={14} fill="#000" opacity={0.4} />
+                  <rect x={0} y={0} width={88} height={22} rx={5} fill="#2F4247" />
+                  <rect x={0} y={0} width={88} height={6} rx={3} fill="#506A6E" opacity={0.7} />
+                  <rect x={8} y={20} width={8} height={12} fill="#162226" />
+                  <rect x={72} y={20} width={8} height={12} fill="#162226" />
+                </g>
+              ))}
             </g>
 
             {/* debris on the floor */}
@@ -414,7 +448,13 @@ export const POV_AtriumBeam: React.FC = () => {
 
             {/* security desk */}
             <g>
-              <ellipse cx={706} cy={905} rx={230} ry={78} fill="#000" opacity={0.35} />
+              <rect x={548} y={716} width={306} height={252} rx={14} fill="#0E1A1E" opacity={0.75} />
+              <rect x={548} y={716} width={306} height={252} rx={14} fill="none" stroke="#2C4247" strokeWidth={2} opacity={0.6} />
+              <ellipse cx={706} cy={905} rx={230} ry={78} fill="#000" opacity={0.3} />
+              {/* office chair tucked behind the desk */}
+              <rect x={674} y={890} width={104} height={60} rx={18} fill="#101A1D" />
+              <rect x={690} y={900} width={72} height={16} rx={8} fill="#22343A" />
+              <rect x={652} y={918} width={148} height={10} rx={5} fill="#0B1316" />
               {/* desk body + kick panel so it reads as furniture, not a box */}
               <rect x={586} y={858} width={230} height={64} rx={6} fill="#1B282C" />
               <rect x={586} y={858} width={230} height={6} fill="#3A4E52" />
@@ -433,6 +473,9 @@ export const POV_AtriumBeam: React.FC = () => {
               <rect x={602} y={846} width={110} height={9} rx={4} fill="#22343A" />
               <rect x={606} y={850} width={78} height={3} rx={1.5} fill="#9BB6B8" opacity={0.25} />
               <text x={600} y={768} fontFamily="Inter, sans-serif" fontSize={9} letterSpacing={3} fill="#A7C4C1" opacity={0.5}>SECURITY</text>
+              {/* loose papers */}
+              <rect x={608} y={884} width={46} height={30} rx={2} fill="#93A9A6" opacity={0.14} transform="rotate(12 608 884)" />
+              <rect x={744} y={896} width={38} height={26} rx={2} fill="#93A9A6" opacity={0.1} transform="rotate(-16 744 896)" />
 
               {/* the backup camera, with its LED */}
               <g transform="translate(800,760)">
@@ -454,9 +497,9 @@ export const POV_AtriumBeam: React.FC = () => {
             <g>
               <ellipse cx={poolX} cy={poolY} rx={300} ry={190} fill="url(#pa-spot)" opacity={0.42 + lock * 0.1} />
               <polygon
-                points={`${520 + sweep * 2},1920 ${-360 + sweep * 20},540 ${560 + sweep * 20},540 ${680 + sweep * 2},1920`}
+                points={`${540 + sweep * 2},1880 ${poolX - 360},${poolY - 210} ${poolX + 360},${poolY - 210}`}
                 fill="url(#pa-cone)"
-                opacity={0.5}
+                opacity={0.55}
               />
               <ellipse cx={700} cy={830} rx={230} ry={130} fill="url(#pa-spot)" opacity={lock * 0.42} />
             </g>
