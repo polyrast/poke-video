@@ -6,7 +6,11 @@ on:
       composition:
         description: "Composition ID"
         required: true
-        default: "ZombieFortress"
+        default: "AbandonedMall"
+      audio_file:
+        description: "Audio file inside public/"
+        required: true
+        default: "mall_voice.mp3"
 
 jobs:
   render-chunks:
@@ -16,13 +20,13 @@ jobs:
       matrix:
         include:
           - id: 0
-            frames: "0-800"
+            frames: "0-807"
           - id: 1
-            frames: "801-1601"
+            frames: "808-1615"
           - id: 2
-            frames: "1602-2402"
+            frames: "1616-2422"
           - id: 3
-            frames: "2403-3203"
+            frames: "2423-3229"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -50,13 +54,15 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           path: chunks
+      - name: Install ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - name: Stitch video & attach audio
         run: |
           echo "file 'chunks/chunk-0/chunk-0.mp4'" > list.txt
           echo "file 'chunks/chunk-1/chunk-1.mp4'" >> list.txt
           echo "file 'chunks/chunk-2/chunk-2.mp4'" >> list.txt
           echo "file 'chunks/chunk-3/chunk-3.mp4'" >> list.txt
-          ffmpeg -f concat -safe 0 -i list.txt -i public/voice_tight.mp3 -c:v copy -c:a aac -shortest out-final.mp4
+          ffmpeg -f concat -safe 0 -i list.txt -i "public/${{ github.event.inputs.audio_file }}" -c:v copy -c:a aac -shortest out-final.mp4
       - name: Upload final MP4
         uses: actions/upload-artifact@v4
         with:
