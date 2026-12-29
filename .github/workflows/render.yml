@@ -1,0 +1,64 @@
+name: Parallel Remotion Render
+
+on:
+  workflow_dispatch:
+    inputs:
+      composition:
+        description: "Composition ID"
+        required: true
+        default: "ZombieFortress"
+
+jobs:
+  render-chunks:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - id: 0
+            frames: "0-800"
+          - id: 1
+            frames: "801-1601"
+          - id: 2
+            frames: "1602-2402"
+          - id: 3
+            frames: "2403-3203"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci
+      - name: Render chunk ${{ matrix.id }}
+        run: >
+          npx remotion render
+          ${{ github.event.inputs.composition }}
+          out/chunk-${{ matrix.id }}.mp4
+          --frames=${{ matrix.frames }}
+          --muted
+      - name: Upload chunk
+        uses: actions/upload-artifact@v4
+        with:
+          name: chunk-${{ matrix.id }}
+          path: out/chunk-${{ matrix.id }}.mp4
+
+  merge:
+    needs: render-chunks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: chunks
+      - name: Stitch video & attach audio
+        run: |
+          echo "file 'chunks/chunk-0/chunk-0.mp4'" > list.txt
+          echo "file 'chunks/chunk-1/chunk-1.mp4'" >> list.txt
+          echo "file 'chunks/chunk-2/chunk-2.mp4'" >> list.txt
+          echo "file 'chunks/chunk-3/chunk-3.mp4'" >> list.txt
+          ffmpeg -f concat -safe 0 -i list.txt -i public/voice_tight.mp3 -c:v copy -c:a aac -shortest out-final.mp4
+      - name: Upload final MP4
+        uses: actions/upload-artifact@v4
+        with:
+          name: rendered-video
+          path: out-final.mp4
